@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111a26"><title>风物卡丁 | 浏览器联机竞速</title><meta name="description" content="四条风物赛道，最多八人局域网卡丁车对战。"><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="brandmark">K</span><span>风物卡丁 <small>SCENIC KART</small></span></a><div class="toplinks"><button id="sound" class="quiet" aria-pressed="false">开启声音</button><button id="share" class="quiet">复制邀请地址</button></div></header>
+<main>
+<section id="lobby">
+<div class="hero"><div class="hero-text"><span class="eyebrow">国风公路联赛 · 第一季</span><h1>漂进风景里<span>。</span></h1><p>水巷、苏堤、关城和碧潭。<br>你负责过弯，风景负责好看。</p><span class="pill">局域网 · 1–8 人</span></div></div>
+<div class="lobby-grid">
+<section class="panel"><div class="heading"><div><span class="eyebrow">THE CIRCUITS</span><h2>选一条赛道</h2></div><small id="trackNote">房主决定赛道</small></div><div class="tracks" id="tracks"></div><div class="heading mode-heading"><h3>比赛模式</h3></div><div class="modes"><button data-mode="race" aria-pressed="true"><b>竞速赛</b><small>靠走线和漂移争第一</small></button><button data-mode="items" aria-pressed="false"><b>道具赛</b><small>氮气、油渍与护盾</small></button></div></section>
+<section class="panel garage"><div class="heading"><div><span class="eyebrow">PIT LANE</span><h2>车库与房间</h2></div><span id="count" class="counter">0 / 8</span></div>
+<form id="joinForm"><label for="name">车手昵称</label><input id="name" name="name" autocomplete="nickname" maxlength="18" placeholder="给自己起个名字" value="车手"><div class="garage-label">选赛车 <small>造型不同，性能相同</small></div><div id="skins" class="skins"></div><button id="join" class="primary" type="submit">进房准备</button></form>
+<div id="room" hidden><ul id="players"></ul><button id="start" class="primary">发车</button><button id="leave" class="quiet secondary">离开房间</button></div><p id="notice" class="notice" role="status" aria-live="polite"></p></section>
+</div>
+<div class="how"><span><kbd>↑ ↓ ← →</kbd> 转向、油门、刹车</span><span><kbd>Shift</kbd> 漂移蓄喷</span><span><kbd>Ctrl</kbd> 使用道具</span><span>手机可用屏幕按钮</span></div>
+</section>
+<section id="race" class="race" hidden><canvas id="scene" aria-label="比赛画面"></canvas><div class="racehead"><div class="stat"><small>赛道</small><b id="currentTrack"></b></div><div class="stat"><small>排名</small><b id="rank"></b></div><div class="stat"><small>圈数</small><b id="lap"></b></div><div class="stat"><small>计时</small><b id="timer"></b></div><button id="raceLeave" class="quiet">退赛</button></div>
+<canvas id="mini" width="210" height="120" aria-label="小地图"></canvas><div class="racefoot"><div class="stat speed"><b id="speed">0</b><small>KM/H</small></div><div id="item" class="stat item"><small>道具 / CTRL</small><b>空</b></div></div>
+<div id="countdown" aria-live="off"></div><section id="results" class="panel results" hidden><span class="eyebrow">FINISH LINE</span><h2>比赛成绩</h2><ol id="standings"></ol><button id="back" class="primary">返回房间</button></section>
+<div id="touch" class="touch"><div><button data-key="ArrowLeft" aria-label="左转">◀</button><button data-key="ArrowRight" aria-label="右转">▶</button></div><div><button data-key="ShiftLeft">漂移</button><button data-key="ControlLeft">道具</button><button data-key="ArrowDown">刹车</button><button data-key="ArrowUp" class="gas">油门</button></div></div></section>
+</main><footer>风物卡丁 <span>原创赛道与角色 · 地标为风格化创作</span></footer>
+</body></html>
